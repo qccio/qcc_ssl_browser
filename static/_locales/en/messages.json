@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "QCC-SSL Browser BETA"
+  },
+  "desc": {
+    "message": "THIS EXTENSION IS FOR BETA TESTING. Opens post-quantum websites (httpqs://), with identity confirmed on the QCC chain."
+  }
+}

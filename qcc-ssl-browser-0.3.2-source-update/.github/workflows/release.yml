@@ -1,0 +1,29 @@
+# 推送标签 v0.3.1 → 编译 → 发布 zip（同一个包可直接上传 Chrome 应用商店与 Edge 加载项）
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 核对版本号
+        run: |
+          V=$(node -p "require('./static/manifest.json').version")
+          [ "$V" = "${GITHUB_REF_NAME#v}" ] || { echo "标签 $GITHUB_REF_NAME 与 manifest 里的 $V 不一致"; exit 1; }
+      - run: npm ci
+      - run: npm run build
+      - name: 打包
+        run: |
+          F=qcc-ssl-browser-${GITHUB_REF_NAME#v}.zip
+          (cd dist && zip -qrX "../$F" .)
+          sha256sum "$F" > "$F.sha256"
+      - run: gh release create "$GITHUB_REF_NAME" qcc-ssl-browser-*.zip qcc-ssl-browser-*.sha256 --title "$GITHUB_REF_NAME" --generate-notes

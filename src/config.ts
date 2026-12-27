@@ -7,6 +7,9 @@
  */
 export const CHAIN: string[] = ['http://45.92.158.123:9080', 'http://192.131.142.226:9080', 'http://23.238.114.155:9080', 'http://104.128.190.31:9080', 'http://104.223.85.211:9080'];
 
+/** 上面这些节点属于哪个网络，显示给用户看。切换到正式网时与 CHAIN 一起改，并发布新版本。 */
+export const NETWORK: [zh: string, en: string] = ['QCC 测试网', 'QCC testnet'];
+
 /**
  * 互联网域名 → QCC tag。只收录已人工核实归属的域名：
  * 任何人都能在链上注册 tag，所以不能把 xxx.yyy.com 自动当成 xxx.yyy，否则抢注 tag 的人就能冒充别人的域名。

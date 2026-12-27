@@ -2,7 +2,7 @@ import { QError } from './qssl.ts';
 import { type Address, formatAddress, parseAddress, type Reply, Site } from './site.ts';
 import { BASE, Loader, local } from './page.ts';
 import { chainEntry, ChainError, order, resolve, type Resolved } from './chain.ts';
-import { CHAIN } from './config.ts';
+import { CHAIN, NETWORK } from './config.ts';
 import shim from 'shim';
 
 const zh = navigator.language.toLowerCase().startsWith('zh');
@@ -51,7 +51,7 @@ async function home(): Promise<void> {
     }), ' ', msg);
   show(el('h1', {}, t('用后量子加密打开网站', 'Open a website over post-quantum encryption')),
     el('p', {}, t('输入 QCC 链上的名字，例如 ', 'Enter a name from the QCC chain, for example '), el('code', {}, 'httpqs://safe.qccio'), t('。也可以粘贴带 nodeId 的链接。', '. A link with a nodeId works too.')),
-    ...(all.length ? [ul] : []), settings);
+    ...(chain === CHAIN ? [el('p', {}, el('small', {}, t(`测试版，当前查询 ${NETWORK[0]}。`, `Beta version, reading the ${NETWORK[1]}.`)))] : []), ...(all.length ? [ul] : []), settings);
   if (setup) { setup = false; settings.setAttribute('open', ''); box.focus(); } else addr.focus();
 }
 

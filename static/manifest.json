@@ -1,17 +1,48 @@
 {
   "manifest_version": 3,
-  "name": "QCC-SSL Browser",
-  "version": "0.3.0",
-  "description": "Open websites over post-quantum QCC-SSL (ML-KEM-1024 / ML-DSA-87) through Qcc_Gateway. No certificate authority.",
+  "name": "__MSG_name__",
+  "version": "0.3.2",
+  "default_locale": "en",
+  "description": "__MSG_desc__",
+  "homepage_url": "https://safe.qccio.com/",
   "minimum_chrome_version": "120",
-  "permissions": ["storage"],
-  "host_permissions": ["http://45.92.158.123/*", "http://192.131.142.226/*", "http://23.238.114.155/*", "http://104.128.190.31/*", "http://104.223.85.211/*"],
-  "optional_host_permissions": ["http://*/*"],
-  "action": { "default_title": "QCC-SSL", "default_icon": { "16": "icon16.png", "32": "icon32.png" } },
-  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
-  "background": { "service_worker": "background.js" },
-  "omnibox": { "keyword": "qcc" },
-  "sandbox": { "pages": ["frame.html"] },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://45.92.158.123/*",
+    "http://192.131.142.226/*",
+    "http://23.238.114.155/*",
+    "http://104.128.190.31/*",
+    "http://104.223.85.211/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "QCC-SSL",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "omnibox": {
+    "keyword": "qcc"
+  },
+  "sandbox": {
+    "pages": [
+      "frame.html"
+    ]
+  },
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; connect-src ws: http:; base-uri 'none'; form-action 'none'",
     "sandbox": "sandbox allow-scripts allow-forms allow-modals; default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'"
