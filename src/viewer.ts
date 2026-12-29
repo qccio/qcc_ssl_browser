@@ -113,7 +113,7 @@ async function go(text: string, trust = false, again = false): Promise<void> {
       a.path = next;
     }
     if (my !== turn) return;
-    if (r.status === 503 && who && !again) { site.close(); return go(text, trust, true); }      // 这台繁忙：换一台
+    if (r.status === 503 && who && !again) { site.close(); sites.delete(siteId(a)); return go(text, trust, true); }      // 这台繁忙：忘掉它，重新逐台检查
     const file = !/^text\/|^application\/(json|xhtml\+xml)$/.test(r.type);
     if (file && cur && !page.hidden) {          // 从网页里点了下载：网页留在原处，地址和后退记录也不变
       save(r, a.path);

@@ -1,8 +1,0 @@
-{
-  "name": {
-    "message": "QCC-SSL Browser 抗量子瀏覽 BETA"
-  },
-  "desc": {
-    "message": "測試版（THIS EXTENSION IS FOR BETA TESTING）。開啟抗量子網站（httpqs://），網站身分由 QCC 公鏈確認，不依賴憑證機構。"
-  }
-}

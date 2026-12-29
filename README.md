@@ -6,7 +6,7 @@ Browser extension (Chrome / Edge) that opens websites over QCC-SSL through [Qcc_
 
 ## 安装（测试版）
 1. 浏览器打开 `chrome://extensions`（Edge 是 `edge://extensions`），打开“开发者模式”。
-2. “加载已解压的扩展程序” → 选择 `dist` 目录。
+2. 从 [Releases](https://github.com/qccio/qcc_ssl_browser/releases) 下载 zip 并解压，“加载已解压的扩展程序” → 选择解压出的目录（自己编译的选 `dist`）。
 3. 点插件图标，在插件页面的地址栏输入地址。也可以在浏览器地址栏输入 `qcc` 空格再输入。
 
 两种地址：
